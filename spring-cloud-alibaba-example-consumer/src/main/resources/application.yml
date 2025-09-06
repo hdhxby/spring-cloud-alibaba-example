@@ -1,0 +1,35 @@
+server:
+    port: 8081
+
+spring:
+  application:
+    name: dubbo-consumer
+  cloud:
+    nacos:
+      discovery: # com.alibaba.cloud.nacos.NacosDiscoveryProperties
+        server-addr: localhost:8848
+#        group: alibaba
+#        namespace: alibaba
+#        metadata:
+#          preserved.heart.beat.interval: 1000 # com.alibaba.nacos.api.naming.PreservedMetadataKeys.HEART_BEAT_INTERVAL
+#          preserved.heart.beat.timeout: 3000 # com.alibaba.nacos.api.naming.PreservedMetadataKeys.HEART_BEAT_TIMEOUT
+#          preserved.ip.delete.timeout: 3000 # com.alibaba.nacos.api.naming.PreservedMetadataKeys.IP_DELETE_TIMEOUT
+      config:
+        server-addr: localhost:8848 #nacos注册中心
+        #        namespace: think
+        import-check:
+          enabled: false
+
+dubbo:
+  scan:
+    base-packages: io.github.hdhxby.example.dubbo.service #dubbo 的api实现类扫描包
+  protocol:
+    name: tri #通信协议：dubbo
+    port: 3${server.port} #dubbo通信端口
+  registry:
+    address: nacos://${spring.cloud.nacos.discovery.server-addr} #注册中心地址，使用springcloud的注册中心
+  config-center:
+    address: nacos://${spring.cloud.nacos.discovery.server-addr}
+    namespace: dubbo
+  metadata-report:
+    address: nacos://${spring.cloud.nacos.discovery.server-addr}
